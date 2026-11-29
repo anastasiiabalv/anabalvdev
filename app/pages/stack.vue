@@ -25,7 +25,7 @@
           class="plate"
           :class="{ 'plate-accent': group.accent }"
           :style="{ '--i': i, zIndex: groups.length - i }">
-          <p class="m-0 font-mono text-xs uppercase" :class="group.accent ? 'text-milk' : 'text-ink-200'">
+          <p class="m-0 font-mono text-sm uppercase" :class="group.accent ? 'text-milk' : 'text-ink-200'">
             <span class="text-ink-400">{{ String(i + 1).padStart(2, '0') }}</span
             >&nbsp;&nbsp;{{ group.name }}
           </p>
@@ -125,10 +125,11 @@ onBeforeUnmount(() => observer?.disconnect())
   background: linear-gradient(to bottom, #77513d, #1b1613);
   border-color: rgba(176, 132, 104, 0.6);
 }
+/* bigger than the rest of the text: on desktop the tilted plates squash it */
 .chip {
   padding: 6px 10px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.2;
   color: #c5bbb6;
   background: #2b2320;
@@ -153,10 +154,14 @@ onBeforeUnmount(() => observer?.disconnect())
     position: absolute;
     top: 110px;
     left: 50%;
-    width: 660px;
-    margin-left: -330px;
+    width: 700px;
+    margin-left: -350px;
     opacity: 0.85;
     transform: translateY(calc(var(--i) * 16px)) rotateX(52deg) rotateZ(-14deg);
+  }
+  .chip {
+    padding: 5px 8px;
+    font-size: 15.5px;
   }
   .plate:first-child {
     opacity: 1;
