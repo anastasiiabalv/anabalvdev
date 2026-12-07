@@ -17,8 +17,9 @@ export default defineEventHandler(async (event) => {
 
   try {
     const data = await resend.emails.send({
-      from: 'Portfolio Contact <onboarding@resend.dev>',
+      from: config.resend_from || 'Portfolio Contact <onboarding@resend.dev>',
       to: MAIL || '',
+      replyTo: email,
       subject: `New Portfolio Message from ${name} (dev.anastasiiabalv.com)`,
       text: `New Contact Form Submission\n\n` + `Name: ${name}\n` + `Email: ${email}\n\n` + `Message:\n${message}`
     })
