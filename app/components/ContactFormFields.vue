@@ -18,6 +18,10 @@
     <button type="submit" class="btn-primary mt-2" :disabled="isSending">
       {{ isSending ? 'Sending…' : 'Send Message' }}
     </button>
+    <p class="m-0 font-mono text-xs text-milk/50">
+      Your name and e-mail are used only to reply to you. See
+      <NuxtLink to="/privacy" class="link-accent">Privacy</NuxtLink>.
+    </p>
   </form>
 </template>
 
