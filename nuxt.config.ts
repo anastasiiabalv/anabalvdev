@@ -40,6 +40,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     resend_mail: process.env.RESEND_MAIL,
     resend_api: process.env.RESEND_API_KEY,
+    // sender; onboarding@resend.dev only delivers to the Resend account's own address
+    resend_from: process.env.RESEND_FROM,
     public: {
       // Metricool web analytics: tracker hash of the anabalvdev brand, empty = off
       metricoolHash: 'a26e684ee7cae1f2f951f4f081a6d049'
